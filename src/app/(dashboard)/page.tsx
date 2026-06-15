@@ -62,7 +62,10 @@ export default async function DashboardHome() {
             >
               <div className="absolute top-4 left-4 flex gap-2">
                 <span className="bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-                  {article.categories?.name || 'Uncategorized'}
+                  {(() => {
+                    const category = Array.isArray(article.categories) ? article.categories[0] : (article.categories as any);
+                    return category?.name || 'Uncategorized';
+                  })()}
                 </span>
                 {article.status === 'published' ? (
                   <span className="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">Published</span>
@@ -75,7 +78,7 @@ export default async function DashboardHome() {
             {/* Content */}
             <div className="p-6">
               <h3 className="text-xl font-serif font-bold text-slate-900 mb-2 leading-snug group-hover:text-emerald-600 transition-colors">
-                <Link href={`/articles/${article.slug}`}>
+                <Link href={`/dashboard/articles/${article.slug}`}>
                   {article.title}
                 </Link>
               </h3>
@@ -87,15 +90,22 @@ export default async function DashboardHome() {
               <div className="flex items-center justify-between pt-4 border-t border-slate-50">
                 <div className="flex items-center gap-3">
                   {/* Avatar Bulat dengan inisial */}
-                  <div
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
-                    style={{ backgroundColor: article.authors?.avatar_color || '#cbd5e1' }}
-                  >
-                    {article.authors?.full_name ? article.authors.full_name.charAt(0) : 'U'}
-                  </div>
-                  <span className="text-sm font-medium text-slate-700">
-                    {article.authors?.full_name || 'Unknown Author'}
-                  </span>
+                  {(() => {
+                    const author = Array.isArray(article.authors) ? article.authors[0] : (article.authors as any);
+                    return (
+                      <>
+                        <div
+                          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
+                          style={{ backgroundColor: author?.avatar_color || '#cbd5e1' }}
+                        >
+                          {author?.full_name ? author.full_name.charAt(0) : 'U'}
+                        </div>
+                        <span className="text-sm font-medium text-slate-700">
+                          {author?.full_name || 'Unknown Author'}
+                        </span>
+                      </>
+                    );
+                  })()}
                 </div>
                 <span className="text-xs text-slate-400 font-medium">
                   {article.read_time} min read

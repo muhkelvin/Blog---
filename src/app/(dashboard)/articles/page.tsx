@@ -76,11 +76,14 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
                 }}
               >
                 <div className="absolute top-3 left-3 flex gap-2">
-                  {article.categories?.name && (
-                    <span className="bg-white/90 backdrop-blur-sm text-slate-700 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-                      {article.categories.name}
-                    </span>
-                  )}
+                  {(() => {
+                    const category = Array.isArray(article.categories) ? article.categories[0] : (article.categories as any);
+                    return category?.name ? (
+                      <span className="bg-white/90 backdrop-blur-sm text-slate-700 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+                        {category.name}
+                      </span>
+                    ) : null;
+                  })()}
                   <span
                     className={`text-xs font-semibold px-3 py-1 rounded-full shadow-sm ${
                       article.status === 'published'
@@ -96,7 +99,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
               {/* Content */}
               <div className="p-5">
                 <h2 className="text-lg font-serif font-bold text-slate-900 mb-2 leading-snug group-hover:text-emerald-600 transition-colors">
-                  <Link href={`/articles/${article.slug}`}>{article.title}</Link>
+                  <Link href={`/dashboard/articles/${article.slug}`}>{article.title}</Link>
                 </h2>
                 <p className="text-slate-500 text-sm mb-5 line-clamp-2 leading-relaxed">
                   {article.excerpt || 'Tidak ada deskripsi singkat.'}
@@ -105,15 +108,22 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
                 {/* Footer */}
                 <div className="flex items-center justify-between pt-4 border-t border-slate-50">
                   <div className="flex items-center gap-2">
-                    <div
-                      className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
-                      style={{ backgroundColor: article.authors?.avatar_color || '#cbd5e1' }}
-                    >
-                      {article.authors?.full_name?.charAt(0) ?? 'U'}
-                    </div>
-                    <span className="text-sm font-medium text-slate-700 truncate">
-                      {article.authors?.full_name ?? 'Unknown'}
-                    </span>
+                    {(() => {
+                      const author = Array.isArray(article.authors) ? article.authors[0] : (article.authors as any);
+                      return (
+                        <>
+                          <div
+                            className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
+                            style={{ backgroundColor: author?.avatar_color || '#cbd5e1' }}
+                          >
+                            {author?.full_name?.charAt(0) ?? 'U'}
+                          </div>
+                          <span className="text-sm font-medium text-slate-700 truncate">
+                            {author?.full_name ?? 'Unknown'}
+                          </span>
+                        </>
+                      );
+                    })()}
                   </div>
                   {/* Action Buttons (muncul saat hover kartu) */}
                   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
