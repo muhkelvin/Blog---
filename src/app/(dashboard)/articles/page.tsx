@@ -85,11 +85,10 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
                     ) : null;
                   })()}
                   <span
-                    className={`text-xs font-semibold px-3 py-1 rounded-full shadow-sm ${
-                      article.status === 'published'
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-amber-100 text-amber-800'
-                    }`}
+                    className={`text-xs font-semibold px-3 py-1 rounded-full shadow-sm ${article.status === 'published'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-amber-100 text-amber-800'
+                      }`}
                   >
                     {article.status === 'published' ? 'Published' : 'Draft'}
                   </span>
